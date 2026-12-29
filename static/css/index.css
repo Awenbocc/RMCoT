@@ -135,3 +135,22 @@ body {
 
 
 
+
+/* Shared by the SLAKE and GEMeX project pages */
+.project-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.6rem; padding: 0.9rem 1rem; border-bottom: 1px solid #eee; font-family: 'Google Sans', sans-serif; }
+.project-nav a { color: #4a4a4a; }
+.project-nav a:hover { color: #000; }
+.project-nav a.is-current { color: #000; font-weight: 700; border-bottom: 2px solid #363636; }
+.project-subtitle { font-family: 'Google Sans', sans-serif; font-size: 1.5rem; color: #555; max-width: 44rem; margin: -0.75rem auto 0.5rem; }
+.publication-venue { margin: 0 auto 1.25rem; }
+.section-star { font-size: 30px; margin-right: 10px; }
+.stat-row { margin: 1rem 0 1.5rem; text-align: center; }
+.stat-number { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.feature-row { text-align: center; }
+.figure-img { width: 100%; max-width: 760px; height: auto; }
+.figure-note { color: #666; font-size: 0.9rem; margin: 0.5rem 0 1.5rem; }
+.stat-table { margin: 0 auto; }
+.stat-table th, .stat-table td { text-align: center !important; }
+.teaser iframe { max-width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.hero.teaser > .container { width: 100%; }
+.teaser .hero-body > iframe { display: block; margin: 0 auto; }

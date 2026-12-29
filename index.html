@@ -1,231 +1,182 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="DESCRIPTION META TAG">
-  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
-  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
-  <meta property="og:url" content="URL OF THE WEBSITE"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/image/your_banner_image.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-
-
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEMeX-RMCoT: An Enhanced Med-VQA Dataset for Region-Aware Multimodal Chain-of-Thought Reasoning</title>
+  <meta name="description" content="GEMeX-RMCoT is a region-aware multimodal chain-of-thought dataset for medical visual question answering on chest X-rays. ACM MM 2025.">
+  <meta name="keywords" content="GEMeX-RMCoT, RMCoT, Med-VQA, chain-of-thought, chest X-ray, grounding">
+  <meta property="og:title" content="GEMeX-RMCoT: An Enhanced Med-VQA Dataset for Region-Aware Multimodal Chain-of-Thought Reasoning">
+  <meta property="og:description" content="A region-aware multimodal chain-of-thought dataset for medical visual question answering. ACM MM 2025.">
+  <meta property="og:url" content="https://www.med-vqa.com/RMCoT/">
+  <meta property="og:image" content="https://www.med-vqa.com/RMCoT/static/images/rmcot_framework.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-
-  <title>RMCoT: Region-Aware Multimodal Chain-of-Thought Reasoning</title>
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
-
+  <link rel="icon" type="image/png" href="static/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <!-- The query string keeps browsers from pairing this page with a cached older stylesheet -->
+  <link rel="stylesheet" href="static/css/index.css?v=2">
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
 </head>
 <body>
 
+  <nav class="project-nav">
+    <a href="/">Med-VQA</a>
+    <a href="/slake/">SLAKE</a>
+    <a href="/GEMeX/">GEMeX</a>
+    <a href="/RMCoT/" class="is-current">GEMeX-RMCoT</a>
+    <a href="/FundusGround/">FundusGround</a>
+  </nav>
 
   <section class="hero">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title"><img src="static/images/favicon.ico" alt="Icon" style="width: 65px; height: 65px; vertical-align: middle; margin-right: 4px;">RMCoT <br> 
-              <!-- <span style="font-size: 2rem; color: #555;">A Large-Scale, Groundable, and Explainable Medical VQA Benchmark for Chest X-ray Diagnosis</span></h1> -->
+            <h1 class="title is-1 publication-title"><img src="static/images/favicon.ico" alt="" style="width: 65px; height: 65px; vertical-align: middle; margin-right: 8px;">GEMeX-RMCoT</h1>
+            <p class="project-subtitle">An Enhanced Med-VQA Dataset for Region-Aware Multimodal Chain-of-Thought Reasoning</p>
+            <p class="publication-venue">ACM MM 2025</p>
+
             <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
-              <span class="author-block">
-                Bo Liu<sup style="color: #1E90FF;"> 1</sup>,</span>
-              <span class="author-block">
-                Xiangyu Zhao<sup style="color: #1E90FF;"> 1</sup>,</span>
-              <span class="author-block">
-                Along He<sup style="color: #FFA500;"> 2</sup>,</span>
-              <span class="author-block">
-                Yidi Chen<sup style="color: #3CB371;"> 3</sup>,</span>
-              <span class="author-block">
-                Huazhu Fu<sup style="color: #B22222;"> * 4</sup></span>
-              <span class="author-block">
-                Xiao-Ming Wu<sup style="color: #1E90FF;"> * 1</sup>,</span>
-              
-                  <!-- <span class="author-block">
-                    : bokelvin.liu@connect.polyu.hk<sup style="color: #B22222;"> * 2</sup></span> -->
-                </div>
+              <span class="author-block">Bo Liu<sup style="color: #1E90FF;"> 1</sup>,</span>
+              <span class="author-block">Xiangyu Zhao<sup style="color: #1E90FF;"> 1</sup>,</span>
+              <span class="author-block">Along He<sup style="color: #FFA500;"> 2</sup>,</span>
+              <span class="author-block">Yidi Chen<sup style="color: #3CB371;"> 3</sup>,</span>
+              <span class="author-block">Huazhu Fu<sup style="color: #B22222;"> * 4</sup>,</span>
+              <span class="author-block">Xiao-Ming Wu<sup style="color: #1E90FF;"> * 1</sup></span>
+            </div>
 
-                  <div class="is-size-5 publication-authors">
-                    <span class="author-block"><sup style="color: #1E90FF;">1 </sup>The Hong Kong Polytechnic University, Hong Kong, 
-                    <br> <sup style="color: #FFA500;">2 </sup>Shenzhen University, China,
-                    <sup style="color: #3CB371;">3 </sup>West China Hospital of Sichuan University, China,
-                    <br><sup style="color: #B22222;">4 </sup>Institute of High Performance Computing, Agency for Science, Technology and Research, Singapore.
-                    </span>
-                    <span class="eql-cntrb"><small><br><br><sup>*</sup>Corresponding authors</small></span>
-                    <br>
-                    <span class="eql-cntrb">
-                      Any questions: <a href="mailto:bokelvin.liu@connect.polyu.hk">bokelvin.liu@connect.polyu.hk</a> (Bo Liu)
-                    </span>
-                  </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup style="color: #1E90FF;">1 </sup>The Hong Kong Polytechnic University, Hong Kong,
+              <br><sup style="color: #FFA500;">2 </sup>Shenzhen University, China, <sup style="color: #3CB371;">3 </sup>West China Hospital of Sichuan University, China,
+              <br><sup style="color: #B22222;">4 </sup>Institute of High Performance Computing, Agency for Science, Technology and Research, Singapore.
+              </span>
+              <span class="eql-cntrb"><small><br><br><sup>*</sup>Corresponding authors</small></span>
+              <br>
+              <span class="eql-cntrb">Any questions: <a href="mailto:bokelvin.liu@connect.polyu.hk">bokelvin.liu@connect.polyu.hk</a> (Bo Liu)</span>
+            </div>
 
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-
-                         <!-- Arxiv PDF link -->
-                      <!-- <span class="link-block">
-                        <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span> -->
-
-                    <!-- Supplementary PDF link -->
-                    <!-- <span class="link-block">
-                      <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span> -->
-
-
-                    <!-- ArXiv abstract Link -->
-                    <span class="link-block">
-                      <a href="https://arxiv.org/abs/2506.17939" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="ai ai-arxiv"></i>
-                      </span>
-                      <span>arXiv</span>
-                    </a>
-                  </span>
-                
-
-
-
-                  <span class="link-block">
-                    <a href="https://huggingface.co/datasets/BoKelvin/" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon" style="vertical-align: middle; font-size: 20px;">&#129303;</span>
-                    <span>Dataset</span>
-                  </a>
-                </span>
-
-                  <!-- <span class="link-block">
-                    <a href="https://github.com/YOUR REPO HERE" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fa fa-envelope"></i>
-                    </span>
-                    <span>ISSUE</span>
-                  </a>
-                </span> -->
-
-
-
-
-
-
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2506.17939" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/datasets/BoKelvin/GEMeX-ThinkVG" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon" style="vertical-align: middle; font-size: 20px;">&#129303;</span>
+                  <span>Dataset</span>
+                </a>
+              </span>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-
-
-
-<!-- Overview Image-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body" style="text-align: center;">
-      <h2 class="title is-3"><span class="icon" style="font-size: 30px; margin-right: 10px;">&#127775;</span>Pipeline</h2>
-      <img src="static/images/thinkvg_framework.jpg" id="tree" alt="Overview Image" style="height: 100%;">
-      <h2 class="subtitle has-text-centered">
-        <!-- <p style="font-size: 11px;"> Illustration of the proposed pipeline for constructing GEMeX, with two main stages. <br> <b>Stage I </b> involves cleaning data from Chest ImaGenome, while <b>Stage II </b> designs prompts to enable GPT-4o to generate a large-scale, groundable, and explainable VQA dataset. </p> -->
-      </h2>
-    </div>
-  </div>
-</section>
-<!-- End overview -->
-
-<!-- Paper abstract -->
-<!-- <section class="section hero has-background-white">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column">
-        <h2 class="title is-3"><span class="icon" style="font-size: 30px; margin-right: 10px;">&#127775;</span>Contributions</h2>
+  <!-- Overview -->
+  <section class="hero teaser" id="more">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <h2 class="title is-3 has-text-centered"><span class="icon section-star">&#127775;</span>Overview</h2>
         <div class="content has-text-justified">
-          <p>
-            1. We introduce GEMeX, a large-scale Med-VQA dataset for chest X-rays, designed to support diverse question types and provide enhanced explainability for medical VQA systems. To our knowledge, it is the largest chest X-ray VQA dataset and the first Med-VQA dataset to embody the concept of multimodal explainability.<br>
-            2. We systematically benchmark 10 representative LVLMs using GEMeX, introducing multiple evaluation metrics to comprehensively demonstrate the performance of current popular LVLMs on the Med-VQA task. <br>
-            3. We show that our proposed precise vision-text explainability notably enhances the visual reasoning ability of LVLMs through fine-tuning, addressing a key deficiency observed in various models. We highlight the importance of a large-scale, groundable, and explainable VQA benchmark for advancing the development and deployment of LVLMs in healthcare. <br>
-          </p>
+          <p>GEMeX-RMCoT adds region-aware multimodal chain-of-thought reasoning to medical visual question answering on chest X-rays: each reasoning process refers to the image regions that support the answer. It is built on the GEMeX training set.</p>
+        </div>
+
+        <div class="columns is-mobile is-multiline is-centered stat-row">
+          <div class="column is-half-mobile"><p class="stat-number">202,384</p><p>reasoning instances</p></div>
+          <div class="column is-half-mobile"><p class="stat-number">21,994</p><p>chest X-ray images</p></div>
+          <div class="column is-half-mobile"><p class="stat-number">4</p><p>question types</p></div>
+          <div class="column is-half-mobile"><p class="stat-number">1/8</p><p>of the training data for comparable performance</p></div>
+        </div>
+
+        <div class="columns content feature-row">
+          <div class="column">
+            <h3 class="title is-5">Region-aware reasoning</h3>
+            <p>DeepSeek-R1 writes each reasoning process from GEMeX grounded reports, which give findings together with their locations.</p>
+          </div>
+          <div class="column">
+            <h3 class="title is-5">Quality control</h3>
+            <p>Self-reflection, voting by three models (Qwen-2.5-72B, OpenBioLLM-70B and GPT-4o) and post-processing.</p>
+          </div>
+          <div class="column">
+            <h3 class="title is-5">Training</h3>
+            <p>Supervised fine-tuning followed by reinforcement learning with rewards for answer semantics and visual grounding.</p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section> -->
-<!-- End paper abstract -->
+  </section>
 
+  <!-- Pipeline -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body has-text-centered">
+        <h2 class="title is-3"><span class="icon section-star">&#127775;</span>Pipeline</h2>
+        <img src="static/images/rmcot_framework.jpg" alt="Construction pipeline: RMCoT generation by DeepSeek-R1, self-reflection, voting by three models and post-processing" style="width: 100%; height: auto;">
+      </div>
+    </div>
+  </section>
 
+  <!-- Statistics -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body has-text-centered">
+        <h2 class="title is-3"><span class="icon section-star">&#127775;</span>Dataset Statistics</h2>
+        <div class="table-container">
+          <table class="table is-hoverable stat-table">
+            <thead>
+              <tr><th>Question type</th><th>Open-ended</th><th>Closed-ended</th><th>Single-choice</th><th>Multi-choice</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>Instances</th><td>61,240</td><td>36,432</td><td>52,850</td><td>51,862</td><td><strong>202,384</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="figure-note">Numbers as reported in the paper.</p>
+      </div>
+    </div>
+  </section>
 
-
-
-
-
-
-
-<!--BibTex citation -->
+  <!--BibTex citation -->
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <h2 class="title">BibTeX</h2>
-      <pre><code>@article{liu2025gemex,
-  title={GEMeX-ThinkVG: Towards Thinking with Visual Grounding in Medical VQA via Reinforcement Learning},
-  author={Liu, Bo and Zhao, Xiangyu and He, Along and Chen, Yidi and Fu, Huazhu and Wu, Xiao-Ming},
-  journal={arXiv preprint arXiv:2506.17939},
-  year={2025}
+      <pre><code>@inproceedings{liu2025gemexrmcot,
+  title     = {{GEMeX-RMCoT}: An Enhanced {Med-VQA} Dataset for Region-Aware Multimodal Chain-of-Thought Reasoning},
+  author    = {Liu, Bo and Zhao, Xiangyu and He, Along and Chen, Yidi and Fu, Huazhu and Wu, Xiao-Ming},
+  booktitle = {Proceedings of the 33rd ACM International Conference on Multimedia},
+  pages     = {13213--13220},
+  year      = {2025},
+  doi       = {10.1145/3746027.3758277}
 }</code></pre>
     </div>
-</section>
-<!--End BibTex citation -->
+  </section>
+  <!--End BibTex citation -->
 
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-<div align="center">
-  <a href="https://mapmyvisitors.com/web/1caa4"  title="Visit tracker"><img src="https://mapmyvisitors.com/map.png?d=P2yPT2GtEEQnNXCNAWVVa6iCRNtrdgO57gDAdLoW73E&cl=ffffff" /></a>
-</div>
+  <div align="center">
+    <a href="https://mapmyvisitors.com/web/1caa4" title="Visit tracker"><img src="https://mapmyvisitors.com/map.png?d=P2yPT2GtEEQnNXCNAWVVa6iCRNtrdgO57gDAdLoW73E&cl=ffffff" alt="Visitor map"></a>
+  </div>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+</body>
+</html>
